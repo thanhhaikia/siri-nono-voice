@@ -11,7 +11,7 @@ import {
 describe('theme preferences', () => {
   it('defaults both appearances to VoiceStudio Classic on first launch', () => {
     expect(parseThemePreferences(null)).toEqual({
-      mode: 'dark',
+      mode: 'light',
       light: 'heritage',
       dark: 'heritage',
     });
@@ -23,12 +23,12 @@ describe('theme preferences', () => {
       dark: 'heritage',
     });
     expect(parseThemePreferences('{"mode":"invalid","light":"missing","dark":"current"}')).toEqual({
-      mode: 'dark',
+      mode: 'light',
       light: 'heritage',
       dark: 'current',
     });
     expect(parseThemePreferences('null')).toEqual({
-      mode: 'dark',
+      mode: 'light',
       light: 'heritage',
       dark: 'heritage',
     });
@@ -46,7 +46,7 @@ describe('theme preferences', () => {
   });
   it('migrates previous palette names without changing the selected colors', () => {
     expect(parseThemePreferences('{"light":"t3-chat","dark":"voicestudio-classic"}')).toEqual({
-      mode: 'dark',
+      mode: 'light',
       light: 'signal',
       dark: 'heritage',
     });
@@ -70,8 +70,8 @@ describe('theme preferences', () => {
         for (const role of THEME_COLOR_ROLES)
           expect(colors?.[role], `${theme.id}/${mode}/${role}`).toEqual(expect.any(String));
       }
-    expect(paletteColors('heritage', 'dark')?.canvas).toBe('#1b181d');
-    expect(paletteColors('heritage', 'dark')?.messageAction).toBe('#b8a2d6');
+    expect(paletteColors('heritage', 'dark')?.canvas).toBe('#0b1a2e');
+    expect(paletteColors('heritage', 'dark')?.messageAction).toBe('#4da3ff');
     expect(parseThemePreferences('{"dark":"heritage"}').dark).toBe('heritage');
     expect(paletteColors('default', 'dark')).toBeNull();
     expect(colorVariable('sidebarRowHover')).toBe('--app-theme-sidebar-row-hover');

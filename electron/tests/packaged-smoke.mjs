@@ -148,6 +148,10 @@ try {
   });
   assert.deepEqual(native, { id: 1, result: { protocol: 1 } });
   const window = await app.firstWindow();
+  // This fork defaults to Vietnamese; the checks below read the English catalog.
+  await window.waitForLoadState('domcontentloaded');
+  await window.evaluate(() => localStorage.setItem('voicestudio.locale', 'en'));
+  await window.reload();
   const errors = [];
   let loggedErrors = 0;
   window.on('pageerror', (error) => {
@@ -198,14 +202,14 @@ try {
     verifyManagedShutdown = true;
     console.log('PASS: packaged backend reached deferred startup before deliberate quit');
   } else if (setup) {
-    await window.getByText('VoiceStudio', { exact: true }).first().waitFor();
+    await window.getByText('Siri nOnO Voice', { exact: true }).first().waitFor();
     await app.evaluate(({ BrowserWindow }) => {
       BrowserWindow.getAllWindows()[0]?.setSize(960, 640);
     });
     const setupLayout = await window.evaluate(() => {
       const header = document.querySelector('header.workspace-titlebar');
       const scroller = document.querySelector('[data-testid="backend-gate-scroll"]');
-      const brand = header?.textContent?.includes('VoiceStudio') ? header : null;
+      const brand = header?.textContent?.includes('Siri nOnO Voice') ? header : null;
       const headerRect = header?.getBoundingClientRect();
       const scrollRect = scroller?.getBoundingClientRect();
       return {
@@ -436,7 +440,7 @@ try {
       );
     }
     if (!firstSound) {
-      await window.getByText('VoiceStudio', { exact: true }).first().waitFor({ timeout: 120_000 });
+      await window.getByText('Siri nOnO Voice', { exact: true }).first().waitFor({ timeout: 120_000 });
     }
     if (existing) {
       const deadline = Date.now() + 120_000;

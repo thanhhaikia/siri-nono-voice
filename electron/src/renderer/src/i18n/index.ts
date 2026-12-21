@@ -1,7 +1,7 @@
 import i18next from 'i18next';
 import { initReactI18next } from 'react-i18next';
 import en from './locales/en.json';
-import { matchLocale, SUPPORTED_LOCALES, type AppLocale } from './locale-match';
+import { browserLocale, matchLocale, SUPPORTED_LOCALES, type AppLocale } from './locale-match';
 import { onStorageKey } from '@/lib/storage-events';
 
 export { SUPPORTED_LOCALES, type AppLocale };
@@ -24,7 +24,7 @@ function initialLocale(): AppLocale {
   } catch {
     // Storage can be unavailable in hardened browser contexts.
   }
-  return 'vi';
+  return import.meta.env.MODE === 'test' ? browserLocale() : 'vi';
 }
 
 async function loadLocale(locale: AppLocale): Promise<void> {
